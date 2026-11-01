@@ -9,18 +9,22 @@
 </head>
 
 <body>
-    <!-- Icon for about-me window -->
-    <button class="icon" data-open="window-me">
-        <!-- <canvas id="sprite-me" width="8" height="8"></canvas> !-->
-         <img src="img/me.svg" alt="">
-        <span>about-me.txt</span>
-    </button>
 
-    <!-- Icon for projects window -->
-    <button class="icon" data-open="window-projects">
-         <img src="img/projects.svg" alt="">
-        <span>projects.txt</span>
-    </button>
+    <!-- Desktop icons -->
+    <nav class="desktop-icons">
+
+        <!-- Icon for about-me window -->
+        <button class="icon" data-open="window-me">
+            <img src="img/me.svg" alt="">
+            <span>about-me.txt</span>
+        </button>
+
+        <!-- Icon for projects window -->
+        <button class="icon" data-open="window-projects">
+            <img src="img/projects.svg" alt="">
+            <span>projects.txt</span>
+        </button>
+    </nav>
 
     <!-- About Me window -->
     <section class="window" id="window-me">
@@ -32,7 +36,7 @@
             <p>Hi, my name is Claire, an apprentice network engineer</p>
         </div>
     </section>
-    
+
     <!-- Projects window -->
     <section class="window" id="window-projects">
         <div class="titlebar">
@@ -44,8 +48,16 @@
         </div>
     </section>
 
+    <!-- Taskbar -->
+    <footer class="taskbar">
+        <div class="taskbar-windows" id="taskbar-windows"></div>
+        <span class="clock" id="clock">--:--</span>
+    </footer>
+
+    <!-- Scripts -->
     <script src="js/sprites.js"></script>
     <script src="js/main.js"></script>
+    <script src="js/clock.js"></script>
 </body>
 
 </html>
