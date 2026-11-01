@@ -9,7 +9,3 @@ function updateClock() {
 
 updateClock();
 setInterval(updateClock, 1000);
-
-const taskbar = document.querySelector(".taskbar");
-
-const maxY = window.innerHeight - taskbar.offsetHeight - draggedWindow.offsetHeight;
