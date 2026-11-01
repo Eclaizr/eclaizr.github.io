@@ -1,35 +1,58 @@
+/* =========================
+   Color palette
+   ========================= */
 :root {
-  --wall: #f2d2b6;
-  --paper: #fff7ec;
-  --ink: #4b3327;
-  --peach: #f7c9a5;
+  --wall: #f2d2b6;   /* page background */
+  --paper: #fff7ec;  /* window and label background */
+  --ink: #4b3327;    /* text, borders and shadows */
+  --peach: #f7c9a5;  /* title bars and taskbar */
 }
 
+/* Always hide elements with the "hidden" attribute */
 [hidden] { display: none !important; }
 
+/* =========================
+   Page
+   ========================= */
 body {
   background: var(--wall);
   color: var(--ink);
   font-family: monospace;
 }
 
-/* Icons */
+/* =========================
+   Desktop icons
+   ========================= */
 
+/* Column of icons in the top left corner */
+.desktop-icons {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* One icon: image on top, label below */
 .icon {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 4px;
-  background: none;
+  background: none;   /* remove the default button look */
   border: none;
   cursor: pointer;
 }
 
-.icon canvas {
-  width: 48px;
+/* Pixel art image, scaled up without blur */
+.icon img {
+  width: 48px;        /* 16px drawing x 3 */
+  height: auto;
   image-rendering: pixelated;
 }
 
+/* Small label under the icon */
 .icon span {
   background: var(--paper);
   border: 2px solid var(--ink);
@@ -37,14 +60,11 @@ body {
   font-family: inherit;
 }
 
-.icon img {
-    width: 40px;
-    height: auto;
-    image-rendering: pixelated;
-}
+/* =========================
+   Windows
+   ========================= */
 
-/* Windows */
-
+/* Base window, positioned freely so it can be dragged */
 .window {
   width: 400px;
   position: absolute;
@@ -52,14 +72,16 @@ body {
   left: 40px;
   background: var(--paper);
   border: 3px solid var(--ink);
-  box-shadow: 5px 5px 0 var(--ink);
+  box-shadow: 5px 5px 0 var(--ink);  /* sharp pixel shadow */
 }
 
+/* Starting position of the projects window */
 #window-projects {
   top: 200px;
   left: 300px;
 }
 
+/* Title bar: title on the left, close button on the right */
 .titlebar {
   display: flex;
   justify-content: space-between;
@@ -67,9 +89,9 @@ body {
   background: var(--peach);
   border-bottom: 3px solid var(--ink);
   padding: 4px 8px;
-  cursor: grab;
-  user-select: none;
-  touch-action: none;
+  cursor: grab;          /* hand cursor: you can drag here */
+  user-select: none;     /* no text selection while dragging */
+  touch-action: none;    /* allow dragging on touch screens */
 }
 
 .titlebar h2 {
@@ -77,6 +99,7 @@ body {
   font-size: 16px;
 }
 
+/* "x" button */
 .close-button {
   background: var(--paper);
   border: 2px solid var(--ink);
@@ -84,52 +107,48 @@ body {
   cursor: pointer;
 }
 
+/* Window content */
 .content {
   padding: 12px 16px;
 }
 
-/* Taskbar */
+/* =========================
+   Taskbar
+   ========================= */
+
+/* Bar stuck to the bottom of the screen */
 .taskbar {
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    background: var(--peach);
-    border-top: 3px solid var(--ink);
-    padding: 4px 12px;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;  /* windows left, clock right */
+  align-items: center;
+  background: var(--peach);
+  border-top: 3px solid var(--ink);
+  padding: 3px 8px;
 }
 
-.taskbar-icons {
-    display: flex;
-    gap: 8px;
+/* Buttons of the open windows, in a row */
+.taskbar-windows {
+  display: flex;
+  gap: 6px;
 }
 
-.taskbar .icon {
-    flex-direction: row;
-    gap: 6px;
-    background: var(--paper);
-    border: 2px solid var(--ink);
-    padding: 2px 8px;
+/* One button for each open window */
+.task {
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  padding: 2px 8px;
+  font-family: inherit;
+  font-size: 12px;
+  cursor: pointer;
 }
 
-.taskbar .icon img {
-    width: 16px;
-}
-
-.taskbar .icon span {
-    border: none;
-    background: none;
-    padding: 0;
-    font-size: 12px;
-}
-
+/* Clock on the right */
 .clock {
-    background: var(--paper);
-    border: 2px solid var(--ink);
-    padding: 2px 8px;
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  padding: 2px 8px;
 }
-
-
