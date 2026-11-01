@@ -9,12 +9,20 @@
 </head>
 
 <body>
-    <button class="icon" id="icon-me">
+    <!-- Icon for about-me window -->
+    <button class="icon" data-open="window-me">
         <!-- <canvas id="sprite-me" width="8" height="8"></canvas> !-->
          <img src="img/me.svg" alt="">
         <span>about-me.txt</span>
     </button>
 
+    <!-- Icon for projects window -->
+    <button class="icon" data-open="window-projects">
+         <img src="img/projects.svg" alt="">
+        <span>projects.txt</span>
+    </button>
+
+    <!-- About Me window -->
     <section class="window" id="window-me">
         <div class="titlebar">
             <h2>about-me.txt</h2>
@@ -22,6 +30,17 @@
         </div>
         <div class="content">
             <p>Hi, my name is Claire, an apprentice network engineer</p>
+        </div>
+    </section>
+    
+    <!-- Projects window -->
+    <section class="window" id="window-projects">
+        <div class="titlebar">
+            <h2>projects.txt</h2>
+            <button class="close-button">x</button>
+        </div>
+        <div class="content">
+            <p>My network projects will be here.</p>
         </div>
     </section>
 
