@@ -1,5 +1,7 @@
 const windows = document.querySelectorAll(".window");
 const icons = document.querySelectorAll(".icon");
+const taskbar = document.querySelector(".taskbar");
+const taskbarWindows = document.querySelector("#taskbar-windows"); // NEW
 
 let draggedWindow = null;
 let offsetX = 0;
@@ -11,6 +13,19 @@ function bringToFront(win) {
     win.style.zIndex = topZ;
 }
 
+/* show open windows in the taskbar */
+function updateTaskbar() {
+    taskbarWindows.innerHTML = "";
+    windows.forEach((win) => {
+        if (win.hidden) return;
+        const button = document.createElement("button");
+        button.className = "task";
+        button.textContent = win.querySelector("h2").textContent;
+        button.addEventListener("click", () => bringToFront(win));
+        taskbarWindows.appendChild(button);
+    });
+}
+
 /* initialize windows */
 windows.forEach((win) => {
     const titlebar = win.querySelector(".titlebar");
@@ -18,6 +33,7 @@ windows.forEach((win) => {
 
     closeButton.addEventListener("click", () => {
         win.hidden = true;
+        updateTaskbar(); // NEW
     });
 
     win.addEventListener("pointerdown", () => {
@@ -40,6 +56,7 @@ icons.forEach((icon) => {
         if (!win) return;
         win.hidden = false;
         bringToFront(win);
+        updateTaskbar(); // NEW
     });
 });
 
@@ -51,7 +68,7 @@ document.addEventListener("pointermove", (event) => {
     let y = event.clientY - offsetY;
 
     const maxX = window.innerWidth - draggedWindow.offsetWidth;
-    const maxY = window.innerHeight - draggedWindow.offsetHeight;
+    const maxY = window.innerHeight - taskbar.offsetHeight - draggedWindow.offsetHeight;
 
     x = Math.min(Math.max(0, x), maxX);
     y = Math.min(Math.max(0, y), maxY);
@@ -64,3 +81,6 @@ document.addEventListener("pointermove", (event) => {
 document.addEventListener("pointerup", () => {
     draggedWindow = null;
 });
+
+/* fill the taskbar on page load */
+updateTaskbar();
