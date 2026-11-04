@@ -1,7 +1,10 @@
 const windows = document.querySelectorAll(".window");
 const icons = document.querySelectorAll(".icon");
 const taskbar = document.querySelector(".taskbar");
-const taskbarWindows = document.querySelector("#taskbar-windows"); // NEW
+const taskbarWindows = document.querySelector("#taskbar-windows");
+const terminalOutput = document.querySelector("#terminal-output");
+const terminalForm = document.querySelector("#terminal-form");
+const terminalInput = document.querySelector("#terminal-input");
 
 let draggedWindow = null;
 let offsetX = 0;
@@ -84,3 +87,38 @@ document.addEventListener("pointerup", () => {
 
 /* fill the taskbar on page load */
 updateTaskbar();
+
+/* terminal functions */
+function print(text) {
+    const line = document.createElement("p");
+    line.textContent = text;
+    terminalOutput.appendChild(line);
+}
+
+function runCommand(command) {
+    if (command === "help") {
+        print("Available commands: help, whoami, clear");
+    } else if (command === "whoami") {
+        print("Claire, apprentice network engineer.");
+    } else if (command === "clear") {
+        terminalOutput.innerHTML = "";
+    } else {
+        print("Command not found: " + command);
+    }
+}
+
+terminalForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const command = terminalInput.value.trim();
+    print("claire@portfolio:~$ " + command);
+    runCommand(command);
+    terminalInput.value = "";
+});
+
+terminalForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const command = terminalInput.value.trim();
+    print("claire@portfolio:~$ " + command);
+    runCommand(command);
+    terminalInput.value = "";
+});
