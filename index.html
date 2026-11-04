@@ -24,6 +24,12 @@
             <img src="img/projects.svg" alt="">
             <span>projects.txt</span>
         </button>
+
+        <!-- Icon for terminal window -->
+        <button class="icon" data-open="window-terminal">
+            <img src="img/terminal.svg" alt="">
+            <span>terminal</span>
+        </button>
     </nav>
 
     <!-- About Me window -->
@@ -48,6 +54,21 @@
         </div>
     </section>
 
+    <!-- Terminal window -->
+    <section class="window" id="window-terminal">
+        <div class="titlebar">
+            <h2>terminal</h2>
+            <button class="close-button">x</button>
+        </div>
+        <div class="terminal">
+            <div id="terminal-output"></div>
+            <form id="terminal-form">
+                <span class="prompt">claire@portfolio:~$</span>
+                <input id="terminal-input" type="text" autocomplete="off" spellcheck="false">
+            </form>
+        </div>
+    </section>
+
     <!-- Taskbar -->
     <footer class="taskbar">
         <div class="taskbar-windows" id="taskbar-windows"></div>
@@ -58,6 +79,7 @@
     <script src="js/sprites.js"></script>
     <script src="js/main.js"></script>
     <script src="js/clock.js"></script>
+    <script src="js/terminal.js"></script>
 </body>
 
 </html>

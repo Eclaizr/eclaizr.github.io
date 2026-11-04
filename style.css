@@ -6,6 +6,8 @@
   --paper: #fff7ec;  /* window and label background */
   --ink: #4b3327;    /* text, borders and shadows */
   --peach: #f7c9a5;  /* title bars and taskbar */
+  --screen: #2b2441;  /* terminal background */
+  --led: #8fd16a;     /* terminal green */
 }
 
 /* Always hide elements with the "hidden" attribute */
@@ -151,4 +153,43 @@ body {
   background: var(--paper);
   border: 2px solid var(--ink);
   padding: 2px 8px;
+}
+
+/* =========================
+   Terminal
+   ========================= */
+#window-terminal {
+  top: 260px;
+  left: 500px;
+}
+
+.terminal {
+  background: var(--screen);
+  color: var(--paper);
+  padding: 12px;
+  height: 220px;
+  overflow-y: auto;
+}
+
+.terminal p {
+  margin: 0;
+  white-space: pre-wrap;
+}
+
+.terminal form {
+  display: flex;
+  gap: 8px;
+}
+
+.prompt {
+  color: var(--led);
+}
+
+.terminal input {
+  flex: 1;
+  background: none;
+  border: none;
+  outline: none;
+  color: inherit;
+  font: inherit;
 }
