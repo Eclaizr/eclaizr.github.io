@@ -30,6 +30,12 @@
             <img src="img/terminal.svg" alt="">
             <span>terminal</span>
         </button>
+
+        <!-- Icon for contact window -->
+        <button class="icon" data-open="window-contact">
+            <img src="img/contact.svg" alt="">
+            <span>contact.txt</span>
+        </button>
     </nav>
 
     <!-- About Me window -->
@@ -69,6 +75,29 @@
         </div>
     </section>
 
+    <!-- Contact window -->
+    <section class="window" id="window-contact">
+        <div class="titlebar">
+            <h2>contact.txt</h2>
+            <button class="close-button">x</button>
+        </div>
+        <div class="content">
+            <p>Want to talk about networks, a project or an apprenticeship? Write to me!</p>
+
+            <div class="contact-row">
+                <span class="contact-label">mail</span>
+                <span id="contact-email">claire.mrtn13@gmail.com</span>
+                <button class="copy-button" id="copy-email">copy</button>
+            </div>
+
+            <div class="contact-row">
+                <span class="contact-label">links</span>
+                <a href="https://www.linkedin.com/in/claire-mrtn/" target="_blank" rel="noopener">LinkedIn</a>
+                <a href="https://github.com/Eclaizr" target="_blank" rel="noopener">GitHub</a>
+            </div>
+        </div>
+    </section>
+
     <!-- Taskbar -->
     <footer class="taskbar">
         <div class="taskbar-windows" id="taskbar-windows"></div>
@@ -80,6 +109,7 @@
     <script src="js/main.js"></script>
     <script src="js/clock.js"></script>
     <script src="js/terminal.js"></script>
+    <script src="js/contact.js"></script>
 </body>
 
 </html>

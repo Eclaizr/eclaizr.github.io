@@ -11,24 +11,49 @@ function print(text) {
     terminalScreen.scrollTop = terminalScreen.scrollHeight;
 }
 
+/* fake ping: 4 replies, one every 0.5 s */
+function ping(target) {
+    print("PING " + target + ": 56 data bytes");
+
+    for (let i = 1; i <= 4; i++) {
+        setTimeout(() => {
+            const time = (Math.random() * 10 + 5).toFixed(1);
+            print("64 bytes from " + target + ": icmp_seq=" + i + " ttl=64 time=" + time + " ms");
+
+            if (i === 4) {
+                print("4 packets transmitted, 4 received, 0% packet loss");
+            }
+        }, i * 500);
+    }
+}
+
 /* answer each command */
 function runCommand(command) {
-    if (command === "help") {
-        print("Available commands: help, whoami, skills, about, projects, clear");
-    } else if (command === "whoami") {
+    const parts = command.split(" ");
+    const name = parts[0];
+    const target = parts[1];
+
+    if (name === "help") {
+        print("Available commands: help, whoami, skills, about, projects, ping, contact, clear");
+    } else if (name === "whoami") {
         print("Claire, apprentice network engineer.");
-    } else if (command === "skills") {
+    } else if (name === "skills") {
         print("routing     BGP, OSPF\nswitching   VLAN, STP\nsecurity    firewall, VPN\nscripting   Python");
-    } else if (command === "about") {
+    } else if (name === "about") {
         print("Opening about-me.txt...");
         openWindow("window-me");
-    } else if (command === "projects") {
+    } else if (name === "projects") {
         print("Opening projects.txt...");
         openWindow("window-projects");
-    } else if (command === "clear") {
+    } else if (name === "ping") {
+        ping(target || "8.8.8.8");
+    } else if (name === "clear") {
         terminalOutput.innerHTML = "";
-    } else if (command !== "") {
-        print("Command not found: " + command + ". Type help.");
+    } else if (name === "contact") {
+        print("Opening contact.txt...");
+        openWindow("window-contact");
+    } else if (name !== "") {
+        print("Command not found: " + name + ". Type help.");
     }
 }
 

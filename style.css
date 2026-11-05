@@ -193,3 +193,39 @@ body {
   color: inherit;
   font: inherit;
 }
+
+/* =========================
+   Contact
+   ========================= */
+#window-contact {
+  top: 320px;
+  left: 200px;
+}
+
+.contact-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  border: 2px solid var(--ink);
+  background: var(--wall);
+  padding: 8px 10px;
+  margin-top: 10px;
+}
+
+.contact-label {
+  font-weight: bold;
+  min-width: 50px;
+}
+
+.contact-row a {
+  color: var(--ink);
+}
+
+.copy-button {
+  margin-left: auto;
+  background: var(--peach);
+  border: 2px solid var(--ink);
+  font-family: inherit;
+  cursor: pointer;
+}
