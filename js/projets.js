@@ -2,6 +2,8 @@ const projectFiles = document.querySelector("#project-files");
 const projectsPath = document.querySelector("#projects-path");
 const projectsBack = document.querySelector("#projects-back");
 const projectDescription = document.querySelector("#project-description");
+const viewerTitle = document.querySelector("#viewer-title");
+const viewerImage = document.querySelector("#viewer-image");
 
 const projects = [
     {
@@ -55,10 +57,17 @@ function showProject(project) {
     project.images.forEach((file) => {
         const src = "img/projects/" + project.name + "/" + file;
         const item = createItem(src, file, () => {
-            /* image viewer: next step */
+            openImage(src, file);
         });
         item.classList.add("image");
     });
+}
+
+function openImage(src, file) {
+    viewerImage.src = src;
+    viewerImage.alt = file;
+    viewerTitle.textContent = file;
+    openWindow("window-viewer");
 }
 
 projectsBack.addEventListener("click", showRoot);

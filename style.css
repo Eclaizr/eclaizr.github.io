@@ -313,3 +313,24 @@ body {
   font-family: inherit;
   cursor: pointer;
 }
+
+/* =========================
+   Image viewer
+   ========================= */
+#window-viewer {
+  width: 600px;
+  top: 80px;
+  left: 260px;
+}
+
+.viewer {
+  background: var(--screen);
+  padding: 10px;
+}
+
+.viewer img {
+  display: block;
+  width: 100%;
+  max-height: 60vh;
+  object-fit: contain;
+}
