@@ -45,6 +45,10 @@ body {
   background: none;   /* remove the default button look */
   border: none;
   cursor: pointer;
+  position: absolute;
+  user-select: none;
+  touch-action: none;
+  width: 104px;
 }
 
 /* Pixel art image, scaled up without blur */
@@ -52,6 +56,8 @@ body {
   width: 48px;        /* 16px drawing x 3 */
   height: auto;
   image-rendering: pixelated;
+  pointer-events: none;
+  height: 48px;
 }
 
 /* Small label under the icon */
@@ -60,6 +66,7 @@ body {
   border: 2px solid var(--ink);
   padding: 2px 6px;
   font-family: inherit;
+  white-space: nowrap;
 }
 
 /* =========================
@@ -205,7 +212,9 @@ body {
 .explorer-bar {
   display: flex;
   gap: 6px;
-  margin-bottom: 10px;
+  padding: 6px 8px;
+  background: var(--wall);
+  border-bottom: 3px solid var(--ink);
 }
 
 .back-button {
@@ -223,13 +232,13 @@ body {
 .path {
   flex: 1;
   border: 2px solid var(--ink);
-  background: var(--wall);
+  background: var(--paper);
   padding: 2px 8px;
 }
 
 .project-description {
   margin: 0 0 12px;
-  border: 2px dashed var(--ink);
+  border-bottom: 2px dashed var(--ink);
   padding: 8px 10px;
 }
 
