@@ -21,7 +21,7 @@
 
         <!-- Icon for projects window -->
         <button class="icon" data-open="window-projects">
-            <img src="img/projects.svg" alt="">
+            <img src="img/projects.png" alt="">
             <span>projects.txt</span>
         </button>
 
@@ -55,9 +55,12 @@
             <h2>projects.txt</h2>
             <button class="close-button">x</button>
         </div>
-        <div class="content">
-            <p>My network projects will be here.</p>
+        <div class="explorer-bar">
+            <button class="back-button" id="projects-back">←</button>
+            <span class="path" id="projects-path"></span>
         </div>
+        <p class="project-description" id="project-description" hidden></p>
+        <div class="files" id="project-files"></div>
     </section>
 
     <!-- Terminal window -->
@@ -110,6 +113,7 @@
     <script src="js/clock.js"></script>
     <script src="js/terminal.js"></script>
     <script src="js/contact.js"></script>
+    <script src="js/projets.js"></script>
 </body>
 
 </html>

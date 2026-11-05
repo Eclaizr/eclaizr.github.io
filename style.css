@@ -195,6 +195,90 @@ body {
 }
 
 /* =========================
+   Projects explorer
+   ========================= */
+#window-projects {
+  width: 520px;
+}
+
+/* back button + path, on one line */
+.explorer-bar {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.back-button {
+  background: var(--peach);
+  border: 2px solid var(--ink);
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.back-button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.path {
+  flex: 1;
+  border: 2px solid var(--ink);
+  background: var(--wall);
+  padding: 2px 8px;
+}
+
+.project-description {
+  margin: 0 0 12px;
+  border: 2px dashed var(--ink);
+  padding: 8px 10px;
+}
+
+/* grid of folders or images */
+.files {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+  gap: 12px;
+}
+
+/* one folder or file: icon on top, name below */
+.file {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  background: none;
+  border: 2px solid transparent;
+  padding: 6px;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.file:hover {
+  border-color: var(--ink);
+  background: var(--wall);
+}
+
+/* folder icon: pixel art */
+.file img {
+  width: 48px;
+  image-rendering: pixelated;
+}
+
+/* image files: real thumbnail */
+.file.image img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  image-rendering: auto;
+  border: 2px solid var(--ink);
+}
+
+.file span {
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+/* =========================
    Contact
    ========================= */
 #window-contact {
