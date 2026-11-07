@@ -15,6 +15,12 @@
 
 /* Always hide elements with the "hidden" attribute */
 [hidden] { display: none !important; }
+html,
+body {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
 
 /* =========================
    Page
@@ -208,7 +214,7 @@ body {
 
 .terminal form {
   display: flex;
-  gap: 8px;
+  gap: 1ch;
 }
 
 .prompt {
@@ -222,6 +228,7 @@ body {
   outline: none;
   color: inherit;
   font: inherit;
+  padding: 0;
 }
 
 /* =========================
@@ -263,6 +270,7 @@ body {
   margin: 0 0 12px;
   border-bottom: 2px dashed var(--ink);
   padding: 8px 10px;
+  white-space: pre-line;
 }
 
 /* grid of folders or images */
@@ -447,4 +455,14 @@ body {
 .about-bio {
   text-align: justify;
   hyphens: auto;
+}
+
+/* =========================
+   Selection rectangle
+   ========================= */
+.selection-box {
+  position: fixed;
+  border: 1px solid #4f7a45;
+  background: rgba(125, 162, 103, 0.25);
+  pointer-events: none;
 }
