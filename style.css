@@ -95,7 +95,9 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  background: var(--peach);
+  background: linear-gradient(to bottom, #ffe1c9 0%, #f7c9a5 45%, #eaa97a 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  border-radius: 8px 8px 0 0;
   border-bottom: 3px solid var(--ink);
   padding: 4px 8px;
   cursor: grab;          /* hand cursor: you can drag here */
@@ -110,8 +112,11 @@ body {
 
 /* "x" button */
 .close-button {
-  background: var(--paper);
+  background: linear-gradient(to bottom, #f2a4a0, #d9625c);
   border: 2px solid var(--ink);
+  border-radius: 4px;
+  color: white;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6);
   font-family: inherit;
   cursor: pointer;
 }
@@ -134,7 +139,7 @@ body {
   display: flex;
   justify-content: space-between;  /* windows left, clock right */
   align-items: center;
-  background: var(--peach);
+  background: linear-gradient(to bottom, #ffe1c9, #f7c9a5 50%, #eaa97a);
   border-top: 3px solid var(--ink);
   padding: 3px 8px;
 }
