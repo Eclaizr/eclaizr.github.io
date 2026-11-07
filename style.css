@@ -8,6 +8,9 @@
   --peach: #f7c9a5;  /* title bars and taskbar */
   --screen: #2b2441;  /* terminal background */
   --led: #8fd16a;     /* terminal green */
+  --leaf: #7da267;       /* plant green */
+  --leaf-light: #a8c98a; /* young leaf */
+  --leaf-dark: #4f7a45;  /* shadow green */
 }
 
 /* Always hide elements with the "hidden" attribute */
@@ -19,6 +22,10 @@
 body {
   background: var(--wall);
   color: var(--ink);
+  background-color: var(--wall);
+  background-image:
+  linear-gradient(45deg, rgba(125, 162, 103, 0.08) 25%, transparent 25% 75%, rgba(125, 162, 103, 0.08) 75%);
+  background-size: 16px 16px;
   font-family: monospace;
 }
 
@@ -81,6 +88,7 @@ body {
   left: 40px;
   background: var(--paper);
   border: 3px solid var(--ink);
+  border-radius: 8px 8px 0 0;
   box-shadow: 5px 5px 0 var(--ink);  /* sharp pixel shadow */
 }
 
@@ -95,7 +103,15 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  background: linear-gradient(to bottom, #ffe1c9 0%, #f7c9a5 45%, #eaa97a 100%);
+  background: linear-gradient(
+  to bottom,
+  #e4f2d6 0%,    /* light reflection on top */
+  #c3e0a8 10%,
+  #a8c98a 55%,   /* soft sage */
+  #94b877 100%
+  );
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  color: var(--paper);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
   border-radius: 8px 8px 0 0;
   border-bottom: 3px solid var(--ink);
@@ -108,6 +124,8 @@ body {
 .titlebar h2 {
   margin: 0;
   font-size: 16px;
+  color: var(--ink);
+  text-shadow: 1px 1px 0 rgba(255, 255, 255, 0.5);
 }
 
 /* "x" button */
@@ -347,4 +365,86 @@ body {
   width: 100%;
   max-height: 60vh;
   object-fit: contain;
+}
+
+/* =========================
+   About me
+   ========================= */
+#window-me {
+  width: 440px;
+}
+
+/* avatar on the left, name and role on the right */
+.about-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 12px;
+}
+
+.avatar {
+  display: block;
+  filter: sepia(0.35) saturate(0.85);
+  width: 64px;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border: 3px solid var(--ink);
+}
+
+.about-name {
+  margin: 0;
+  font-size: 18px;
+}
+
+.about-role,
+.about-status {
+  margin: 2px 0 0;
+}
+
+/* green dot before the status */
+.about-status::before {
+  content: "● ";
+  color: #7da267;
+}
+
+/* small section titles */
+.about-title {
+  margin: 14px 0 6px;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+/* skills as small labels */
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.tags li {
+  border: 2px solid var(--ink);
+  background: var(--wall);
+  padding: 0 8px;
+}
+
+.hobbies li {
+  background: var(--paper);
+}
+
+.hobbies li::before {
+  content: none;
+}
+
+.currently {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.about-bio {
+  text-align: justify;
+  hyphens: auto;
 }
