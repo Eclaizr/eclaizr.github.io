@@ -8,52 +8,83 @@ const taskbarWindows = document.querySelector("#taskbar-windows");
 
 /* desktop grid for icons */
 const GRID_X = 104;      // width of one cell
-const GRID_Y = 96;       // height of one cell
+const GRID_Y = 104;      // height of one cell
 const GRID_MARGIN = 16;  // space from the screen edge
 
 /* =========================
    State
    ========================= */
-let dragged = null;     // window or icon being dragged (null = nothing)
-let offsetX = 0;        // distance between the mouse and the element's corner
+let dragged = null;        // window or icon being dragged (null = nothing)
+let offsetX = 0;           // distance between the mouse and the element's corner
 let offsetY = 0;
-let startX = 0;         // where the drag started
+let startX = 0;            // where the drag started
 let startY = 0;
-let hasMoved = false;   // true if it was a drag, false if it was a click
-let topZ = 1;           // highest z-index used so far
-let cascade = 0;        // how many windows have been placed
-let ghost = null;       // transparent copy of the icon being dragged
+let hasMoved = false;      // true if it was a drag, false if it was a click
+let ghost = null;          // transparent copy of the icon being dragged
+let topZ = 1;              // highest z-index used so far
+let cascade = 0;           // how many windows have been placed
+let activeWindow = null;   // NEW: the window in front
 
 /* =========================
    Functions
    ========================= */
 
-/* put a window above the others */
+/* put a window above the others and mark it as active */
 function bringToFront(win) {
     topZ = topZ + 1;
     win.style.zIndex = topZ;
+    activeWindow = win;    // NEW
+    updateTaskbar();       // NEW: the active button looks pressed
+}
+
+/* NEW: hide a window but keep it in the taskbar */
+function minimizeWindow(win) {
+    win.hidden = true;
+    win.dataset.minimized = "true";
+    if (activeWindow === win) activeWindow = null;
+    updateTaskbar();
 }
 
 /* switch icons between open and closed images */
 function updateIcons() {
     icons.forEach((icon) => {
         const img = icon.querySelector("img");
-        if (!img.dataset.iconOpen) return;   // this icon has no "open" version
+        if (!img.dataset.iconOpen) return;
 
         const win = document.getElementById(icon.dataset.open);
-        img.src = win.hidden ? img.dataset.iconClosed : img.dataset.iconOpen;
+        const isOpen = !win.hidden || win.dataset.minimized;   // NEW: minimized still counts as open
+        img.src = isOpen ? img.dataset.iconOpen : img.dataset.iconClosed;
     });
 }
 
-/* show open windows in the taskbar, then update the icons */
+/* show open and minimized windows in the taskbar */
 function updateTaskbar() {
     taskbarWindows.innerHTML = "";
     windows.forEach((win) => {
-        if (win.hidden) return;
+        if (win.hidden && !win.dataset.minimized) return;   // NEW: closed windows are not shown
+
         const button = document.createElement("button");
         button.className = "task";
         button.textContent = win.querySelector("h2").textContent;
-        button.addEventListener("click", () => bringToFront(win));
+
+        /* NEW: the active window's button looks pressed */
+        if (win === activeWindow && !win.hidden) {
+            button.classList.add("active");
+        }
+
+        /* NEW: click = restore, bring to front, or minimize */
+        button.addEventListener("click", () => {
+            if (win.hidden) {
+                win.hidden = false;
+                delete win.dataset.minimized;
+                bringToFront(win);
+            } else if (win === activeWindow) {
+                minimizeWindow(win);
+            } else {
+                bringToFront(win);
+            }
+        });
+
         taskbarWindows.appendChild(button);
     });
     updateIcons();
@@ -74,8 +105,13 @@ function openWindow(id) {
     if (!win) return;
     if (!win.dataset.placed) placeWindow(win);
     win.hidden = false;
+    delete win.dataset.minimized;   // NEW
     bringToFront(win);
-    updateTaskbar();
+}
+
+/* snap a position to the nearest grid cell */
+function snap(value, size) {
+    return GRID_MARGIN + Math.round((value - GRID_MARGIN) / size) * size;
 }
 
 /* start dragging any element (window or icon) */
@@ -88,11 +124,6 @@ function startDrag(element, event) {
     hasMoved = false;
 }
 
-/* snap a position to the nearest grid cell */
-function snap(value, size) {
-    return GRID_MARGIN + Math.round((value - GRID_MARGIN) / size) * size;
-}
-
 /* =========================
    Windows
    ========================= */
@@ -100,9 +131,11 @@ windows.forEach((win) => {
     const titlebar = win.querySelector(".titlebar");
     const closeButton = win.querySelector(".close-button");
 
-    /* close the window */
+    /* close the window (it leaves the taskbar) */
     closeButton.addEventListener("click", () => {
         win.hidden = true;
+        delete win.dataset.minimized;   // NEW
+        if (activeWindow === win) activeWindow = null;
         updateTaskbar();
     });
 
@@ -123,8 +156,8 @@ windows.forEach((win) => {
    ========================= */
 icons.forEach((icon, index) => {
     /* place the icons in a column on the left */
-    icon.style.left = "16px";
-    icon.style.top = 16 + index * 96 + "px";
+    icon.style.left = GRID_MARGIN + "px";
+    icon.style.top = GRID_MARGIN + index * GRID_Y + "px";
 
     /* drag the icon */
     icon.addEventListener("pointerdown", (event) => {
@@ -138,16 +171,6 @@ icons.forEach((icon, index) => {
     });
 });
 
-/* stop dragging: the icon lands where its ghost was */
-document.addEventListener("pointerup", () => {
-    if (ghost) {
-        dragged.style.left = ghost.style.left;
-        dragged.style.top = ghost.style.top;
-        ghost.remove();
-        ghost = null;
-    }
-    dragged = null;
-});
 /* =========================
    Dragging
    ========================= */
@@ -192,6 +215,17 @@ document.addEventListener("pointermove", (event) => {
     /* windows: move directly */
     dragged.style.left = x + "px";
     dragged.style.top = y + "px";
+});
+
+/* stop dragging: an icon lands where its ghost was */
+document.addEventListener("pointerup", () => {
+    if (ghost) {
+        dragged.style.left = ghost.style.left;
+        dragged.style.top = ghost.style.top;
+        ghost.remove();
+        ghost = null;
+    }
+    dragged = null;
 });
 
 /* =========================
