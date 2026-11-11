@@ -120,6 +120,23 @@ body {
   -3px 0 0 0 var(--ink),   /* left border */
   3px 0 0 0 var(--ink),    /* right border */
   8px 8px 0 0 var(--ink);  /* pixel drop shadow */
+  resize: both;
+  overflow: auto;
+  min-width: 260px;
+  min-height: 120px;
+  max-width: calc(100vw - 20px);
+  max-height: calc(100vh - 60px);
+  display: flex;
+  flex-direction: column;
+}
+
+.titlebar {
+  flex-shrink: 0;
+}
+
+.window > .content {
+  flex: 1;
+  overflow: auto;
 }
 
 /* Starting position of the projects window */
@@ -320,6 +337,12 @@ body {
   padding: 12px;
   height: 220px;
   overflow-y: auto;
+  flex: 1;
+  min-height: 160px;
+}
+
+.window::-webkit-resizer {
+  background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 6 6' shape-rendering='crispEdges' fill='%234b3327'><rect x='4' y='0' width='1' height='1'/><rect x='2' y='2' width='1' height='1'/><rect x='4' y='2' width='1' height='1'/><rect x='0' y='4' width='1' height='1'/><rect x='2' y='4' width='1' height='1'/><rect x='4' y='4' width='1' height='1'/></svg>") center / 12px no-repeat;
 }
 
 .terminal p {
