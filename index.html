@@ -6,6 +6,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Portfolio - Home</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Jersey+10&family=Silkscreen&family=VT323&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jersey+10&display=swap">
 </head>
 
 <body>
@@ -110,8 +112,10 @@
             <button class="back-button" id="projects-back">←</button>
             <span class="path" id="projects-path"></span>
         </div>
-        <p class="project-description" id="project-description" hidden></p>
-        <div class="files" id="project-files"></div>
+        <div class="content">
+            <div class="project-description" id="project-description" hidden></div>
+            <div class="files" id="project-files"></div>
+        </div>
     </section>
 
     <!-- Terminal window -->
@@ -136,7 +140,7 @@
             <button class="close-button">x</button>
         </div>
         <div class="content">
-            <p>Want to talk about networks, a project or an apprenticeship? Write to me!</p>
+            <p>Want to talk about networks, a project or an internship? Let's disccuss :</p>
 
             <div class="contact-row">
                 <span class="contact-label">mail</span>
@@ -153,18 +157,22 @@
     </section>
 
         <!-- Image viewer window -->
-    <section class="window" id="window-viewer" hidden>
-        <div class="titlebar">
-            <h2 id="viewer-title">image.png</h2>
-            <button class="close-button">x</button>
-        </div>
-        <div class="viewer">
-            <img id="viewer-image" src="" alt="">
-        </div>
+        <section class="window" id="window-viewer" hidden>
+            <div class="titlebar">
+                <h2 id="viewer-title">image.png</h2>
+                <button class="close-button">x</button>
+            </div>
+            <div class="viewer">
+                <img id="viewer-image" src="" alt="">
+            </div>
+            <p class="viewer-caption" id="viewer-caption" hidden></p>
+        </section>
     </section>
 
     <!-- Taskbar -->
+    
     <footer class="taskbar">
+        <button class="start-button" aria-label="Start"></button>
         <div class="taskbar-windows" id="taskbar-windows"></div>
         <span class="clock" id="clock">--:--</span>
     </footer>
@@ -180,6 +188,7 @@
     <script src="js/contact.js"></script>
     <script src="js/projects.js"></script>
     <script src="js/selection.js"></script>
+
 </body>
 
 </html>
