@@ -6,6 +6,11 @@ const icons = document.querySelectorAll(".icon");
 const taskbar = document.querySelector(".taskbar");
 const taskbarWindows = document.querySelector("#taskbar-windows");
 
+/* desktop grid for icons */
+const GRID_X = 104;      // width of one cell
+const GRID_Y = 96;       // height of one cell
+const GRID_MARGIN = 16;  // space from the screen edge
+
 /* =========================
    State
    ========================= */
@@ -17,6 +22,7 @@ let startY = 0;
 let hasMoved = false;   // true if it was a drag, false if it was a click
 let topZ = 1;           // highest z-index used so far
 let cascade = 0;        // how many windows have been placed
+let ghost = null;       // transparent copy of the icon being dragged
 
 /* =========================
    Functions
@@ -82,6 +88,11 @@ function startDrag(element, event) {
     hasMoved = false;
 }
 
+/* snap a position to the nearest grid cell */
+function snap(value, size) {
+    return GRID_MARGIN + Math.round((value - GRID_MARGIN) / size) * size;
+}
+
 /* =========================
    Windows
    ========================= */
@@ -127,6 +138,16 @@ icons.forEach((icon, index) => {
     });
 });
 
+/* stop dragging: the icon lands where its ghost was */
+document.addEventListener("pointerup", () => {
+    if (ghost) {
+        dragged.style.left = ghost.style.left;
+        dragged.style.top = ghost.style.top;
+        ghost.remove();
+        ghost = null;
+    }
+    dragged = null;
+});
 /* =========================
    Dragging
    ========================= */
@@ -151,13 +172,26 @@ document.addEventListener("pointermove", (event) => {
     x = Math.min(Math.max(0, x), maxX);
     y = Math.min(Math.max(0, y), maxY);
 
+    /* icons: a transparent ghost jumps from cell to cell */
+    if (dragged.classList.contains("icon")) {
+        x = snap(x, GRID_X);
+        y = snap(y, GRID_Y);
+        if (x > maxX) x = x - GRID_X;
+        if (y > maxY) y = y - GRID_Y;
+
+        if (!ghost) {
+            ghost = dragged.cloneNode(true);
+            ghost.classList.add("ghost");
+            dragged.parentElement.appendChild(ghost);
+        }
+        ghost.style.left = x + "px";
+        ghost.style.top = y + "px";
+        return;
+    }
+
+    /* windows: move directly */
     dragged.style.left = x + "px";
     dragged.style.top = y + "px";
-});
-
-/* stop dragging */
-document.addEventListener("pointerup", () => {
-    dragged = null;
 });
 
 /* =========================
