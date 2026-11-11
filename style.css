@@ -607,19 +607,12 @@ body {
   display: flex;
   align-items: center;
   gap: 14px;
-  margin: 2px 2px 16px;
-  padding: 10px 12px;
-  background: linear-gradient(
-  to bottom,
-  #fdf3ea 0 2px,
-  #f8e6d5 2px calc(100% - 2px),
-  #ecd3bb calc(100% - 2px) 100%
-  );
-  box-shadow:
-    0 -2px 0 0 #c8a084,
-    0 2px 0 0 #c8a084,
-    -2px 0 0 0 #c8a084,
-    2px 0 0 0 #c8a084;
+  margin-bottom: 14px;
+  padding-bottom: 14px;
+  background-image: repeating-linear-gradient(to right, #c8a084 0 4px, transparent 4px 8px);
+  background-size: 100% 2px;
+  background-position: bottom;
+  background-repeat: no-repeat;
 }
 
 .avatar {
