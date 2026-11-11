@@ -527,33 +527,29 @@ body {
   margin: 2px 2px 2px auto;
   padding: 1px 12px;
   border: none;
-  border-radius: 0;
   background: linear-gradient(
     to bottom,
-    #c9e2ae 0 2px,
-    #a8c98a 2px calc(100% - 2px),
-    #7da267 calc(100% - 2px) 100%
+    #fdf3ea 0 2px,
+    #f8e6d5 2px calc(100% - 2px),
+    #ecd3bb calc(100% - 2px) 100%
   );
   box-shadow:
-    0 -2px 0 0 var(--ink),
-    0 2px 0 0 var(--ink),
-    -2px 0 0 0 var(--ink),
-    2px 0 0 0 var(--ink);
+    0 -2px 0 0 #c8a084,
+    0 2px 0 0 #c8a084,
+    -2px 0 0 0 #c8a084,
+    2px 0 0 0 #c8a084;
   font-family: inherit;
+  font-size: 14px;
   color: var(--ink);
   cursor: pointer;
 }
 
 .copy-button:hover {
-  filter: brightness(1.05);
+  filter: brightness(1.03);
 }
 
 .copy-button:active {
   transform: translateY(1px);
-}
-
-.copy-button:hover {
-  filter: brightness(1.05);
 }
 
 .copy-button:active {
