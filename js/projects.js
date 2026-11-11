@@ -4,6 +4,7 @@ const projectsBack = document.querySelector("#projects-back");
 const projectDescription = document.querySelector("#project-description");
 const viewerTitle = document.querySelector("#viewer-title");
 const viewerImage = document.querySelector("#viewer-image");
+const viewerCaption = document.querySelector("#viewer-caption");
 
 /* my projects: "name" must match the folder in img/projects/ */
 const projects = [
@@ -11,13 +12,33 @@ const projects = [
         name: "ims-5g",
         description: "At Orange Innovation, I deployed an IMS architecture for a 5G network and automated its deployment on k3s clusters, applying security best practices along the way.",
         tools: "5G, IMS, Kubernetes, k3s",
-        images: ["architecture.png"]
+        images: [
+            { file: "architecture.png" }
+        ]
+    },
+    {
+        name: "chameleon-robot",
+        description: "High school project for my baccalaureate exam: a robot chameleon that changes color to match the surface it stands on, detects movement and measures temperature.\n\nWhat I learned: C++ basics on Arduino, programming sensors (color, motion, temperature), 3D design with Tinkercad and 3D printing, building a website with WordPress, and teamwork.",
+        tools: "Arduino, C++, Tinkercad, 3D printing, WordPress",
+        link: "https://robotcameleonarduino.wordpress.com/",
+        images: [
+            {
+                file: "functional-diagram.png",
+                caption: "Functional diagram: how the robot changes color\n• Floor color → TCS230 color sensor detects it, an RGB LED reproduces it\n• Movement → HC-SR501 PIR sensor detects infrared, the RGB LED reacts\n• Temperature → DS18B20 sensor measures it, the RGB LED shows a matching color\n• Chosen action → TSOP38238 infrared receiver picks up the remote control"
+            },
+            {
+                file: "tinkercad.png",
+                caption: "3D model of the robot in Tinkercad"
+            }
+        ]
     },
     {
         name: "portfolio",
         description: "This website! A cozy pixel desktop coded from scratch, with draggable windows, a taskbar, a working terminal and this file explorer.",
         tools: "HTML, CSS, JavaScript, Git",
-        images: ["desktop.png"]
+        images: [
+            { file: "desktop.png" }
+        ]
     }
 ];
 
@@ -57,26 +78,53 @@ function showProject(project) {
     projectsBack.disabled = false;
     projectsPath.textContent = "C:\\desktop\\projects\\" + project.name + "\\";
 
-    projectDescription.textContent = project.description;
+    /* description text */
+    projectDescription.innerHTML = "";
+    const text = document.createElement("p");
+    text.textContent = project.description;
+    projectDescription.append(text);
+
+    /* tools as small labels */
     if (project.tools) {
-        projectDescription.textContent += "\n\nTools: " + project.tools;
+        const tools = document.createElement("ul");
+        tools.className = "tags";
+        project.tools.split(", ").forEach((tool) => {
+            const label = document.createElement("li");
+            label.textContent = tool;
+            tools.append(label);
+        });
+        projectDescription.append(tools);
     }
+
+    /* link to the project website */
+    if (project.link) {
+        const link = document.createElement("a");
+        link.href = project.link;
+        link.textContent = "Visit the project website →";
+        link.target = "_blank";
+        link.rel = "noopener";
+        projectDescription.append(link);
+    }
+
     projectDescription.hidden = false;
 
-    project.images.forEach((file) => {
-        const src = "img/projects/" + project.name + "/" + file;
-        const item = createItem(src, file, () => {
-            openImage(src, file);
+    /* each image is an object: { file, caption } */
+    project.images.forEach((image) => {
+        const src = "img/projects/" + project.name + "/" + image.file;
+        const item = createItem(src, image.file, () => {
+            openImage(src, image.file, image.caption);
         });
         item.classList.add("image");
     });
 }
 
-/* open an image in the viewer window */
-function openImage(src, file) {
+/* open an image in the viewer window, with its caption if it has one */
+function openImage(src, file, caption) {
     viewerImage.src = src;
     viewerImage.alt = file;
     viewerTitle.textContent = file;
+    viewerCaption.textContent = caption || "";
+    viewerCaption.hidden = !caption;
     openWindow("window-viewer");
 }
 
