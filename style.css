@@ -141,8 +141,8 @@ body {
 
 /* Starting position of the projects window */
 #window-projects {
-  top: 200px;
-  left: 300px;
+  width: 620px;
+  height: min(600px, 75vh);
 }
 
 /* =========================
@@ -410,6 +410,8 @@ body {
   padding: 10px 12px;
   background: var(--mint);
   border: 2px solid var(--leaf-light);
+  display: block;
+  margin-top: 6px;
 }
 
 /* the card title, added by CSS */
@@ -483,8 +485,9 @@ body {
 }
 
 .project-description a {
+  display: block;
+  margin-top: 6px;
   color: var(--leaf-dark);
-  font-weight: bold;
 }
 
 .project-description a:hover {
