@@ -94,7 +94,50 @@ const projects = [
             { file: "home.png", caption: "Home page of DiagnosticTool" },
             { file: "decision-test-tree.jpg", caption: "Decision test tree used in the app" }
         ]
-},
+    },
+    {
+        name: "space-exploration-database",
+        description: "Pair project during my first year at Telecom SudParis: a Laravel web app to manage space agencies, missions, astronauts and celestial objects, in a mix of reality and fiction.\n\n▪ Login with three roles (manager, astronaut, researcher), each with its own pages\n▪ A MySQL database with many linked tables and SQL views (missions per agency, explored objects, habitable planets…)\n▪ Forms to add, edit and delete astronauts, experiments and discoveries\n",
+        tools: "Laravel, PHP, MySQL, SQL, Tailwind CSS",
+        links: [
+            { url: "img/projects/space-exploration-database/home-animation.mp4", name: "home-animation.mp4", type: "video" },
+            { url: "https://github.com/Eclaizr/space-exploration", type: "web", text: "View the code on GitHub →" }
+        ],
+        images: [
+            { file: "space-explo-home.png", caption: "Home page of the app" },
+            { file: "searcher-view.png", caption: "Researcher dashboard: explored objects and habitable planets" },
+            { file: "view1.png"},
+            { file: "view2.png"},
+            { file: "view3.png"},
+            { file: "view4.png"}
+        ]
+    },
+    {
+        name: "ran-slicing",
+        description: "Team project for the software-defined mobile networks course at Telecom SudParis: bringing slicing to the radio access network (RAN) of a 5G network. Our 5G core (NexSlice) already split traffic into slices, but the radio side still shared its resources statically.\n\n▪ State of the art on RAN slicing (3GPP, O-RAN)\n▪ Two solutions deployed on Kubernetes (k3s): UERANSIM to simulate users, and ORANSlice to allocate radio resources (PRBs) to each slice\n▪ Three slices with different needs: eMBB (high throughput), URLLC (low latency) and mMTC (many connected devices)\n▪ Test scripts with iperf3 to measure the throughput of each slice\n",
+        tools: "5G, O-RAN, ORANSlice, UERANSIM, Kubernetes, k3s, iperf3, Bash",
+        links: [
+            { url: "img/projects/ran-slicing-study-project/demo.mp4", name: "demo.mp4", type: "video" },
+            { url: "https://github.com/RubenPL0/Sujet_5_RAN-Int-gration_Ran-Slicing", type: "web", text: "View the project on GitHub →" }
+        ],
+        images: []
+    },
+    {
+        name: "budgeometre",
+        description: "Budgeomètre, a personal budget app: track and sort your expenses and income, see your finances in interactive charts, set saving goals and browse monthly archives.\n\n▪ Microservices architecture: a gateway, one service to read data and another to write it, with a PostgreSQL database\n▪ Deployed with Docker Compose and on Kubernetes, with autoscaling (HPA), an ingress and network policies\n▪ Also available as a Windows app\n",
+        tools: "Python, Flask, PostgreSQL, Docker, Kubernetes, Chart.js",
+        links: [
+            { url: "https://github.com/Eclaizr/Budgeometre", type: "web", text: "View the code on GitHub →" },
+            { url: "https://github.com/Eclaizr/Budgeometre/releases/tag/v1.0.0", type: "web", text: "Download for Windows →" }
+        ],
+        images: [
+            { file: "home.png", caption: "Home page: balance, income, expenses and savings of the month" },
+            { file: "dashboard.png", caption: "Dashboard with charts, by month, quarter or year" },
+            { file: "planner.png", caption: "Planner: planned expenses and subscriptions in a calendar" },
+            { file: "savings-goals.png", caption: "Savings goals and their progress" },
+            { file: "home-after-saving.png", caption: "Home page after putting money aside for a goal" }
+        ]
+    },
 ];
 
 /* create one folder or file in the explorer */
