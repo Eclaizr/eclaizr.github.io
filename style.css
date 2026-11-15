@@ -591,6 +591,25 @@ body {
   font-weight: bold;
 }
 
+.viewer {
+  background: var(--screen);
+  padding: 10px;
+  max-height: 60vh;
+  overflow: auto;
+}
+
+.viewer img {
+  cursor: zoom-in;
+}
+
+/* zoomed: the image is twice as wide, and the viewer scrolls */
+.viewer.zoomed img {
+  width: 200%;
+  max-width: none;
+  max-height: none;
+  cursor: zoom-out;
+}
+
 /* =========================
    About me
    ========================= */
