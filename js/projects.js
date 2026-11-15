@@ -33,13 +33,17 @@ const projects = [
         ]
     },
     {
-        name: "portfolio",
-        description: "This website! A cozy pixel desktop coded from scratch, with draggable windows, a taskbar, a working terminal and this file explorer.",
-        tools: "HTML, CSS, JavaScript, Git",
+        name: "thales-sniffer",
+        description: "Student project in partnership with Thales Alenia Space, during the first year of my Bachelor's degree (BUT) in Networks and Telecommunications. In a team of three, we built a system that receives a raw binary file, decodes and analyzes its frames, and displays the sorted data on a dynamic website, all running on a Raspberry Pi 3.\n\nMy part:\n▪ Python code to parse the frames and filter their data\n▪ Setting up an Apache2 web server and phpMyAdmin on the Raspberry Pi\n▪ Designing the database, linking it to the Python code, and writing SQL queries to display the results of a selected test\n▪ Project management: Gantt planning, task sharing and risk management",
+        tools: "Python, SQL, MySQL, phpMyAdmin, Apache2, Raspberry Pi",
+        link: "pdf/SAE24_Rapport.pdf",
+        linkText: "Read the project report →",
         images: [
-            { file: "desktop.png" }
+            { file: "home.png", caption: "Home page of the website" },
+            { file: "test-selection.png", caption: "Decoded frames displayed on the website" },
+            { file: "results.png", caption: "Results of a selected test" }
         ]
-    }
+    },
 ];
 
 /* create one folder or file in the explorer */
@@ -100,7 +104,7 @@ function showProject(project) {
     if (project.link) {
         const link = document.createElement("a");
         link.href = project.link;
-        link.textContent = "Visit the project website →";
+        link.textContent = project.linkText || "Visit the project website →";
         link.target = "_blank";
         link.rel = "noopener";
         projectDescription.append(link);
@@ -120,6 +124,7 @@ function showProject(project) {
 
 /* open an image in the viewer window, with its caption if it has one */
 function openImage(src, file, caption) {
+    viewerImage.parentElement.classList.remove("zoomed");
     viewerImage.src = src;
     viewerImage.alt = file;
     viewerTitle.textContent = file;
@@ -127,6 +132,24 @@ function openImage(src, file, caption) {
     viewerCaption.hidden = !caption;
     openWindow("window-viewer");
 }
+
+/* click on the image to zoom in where you clicked, click again to zoom out */
+viewerImage.addEventListener("click", (event) => {
+    const viewer = viewerImage.parentElement;
+
+    /* where was the click, from 0 to 1, inside the image? */
+    const rect = viewerImage.getBoundingClientRect();
+    const ratioX = (event.clientX - rect.left) / rect.width;
+    const ratioY = (event.clientY - rect.top) / rect.height;
+
+    viewer.classList.toggle("zoomed");
+
+    /* center the zoomed view on the clicked point */
+    if (viewer.classList.contains("zoomed")) {
+        viewer.scrollLeft = ratioX * viewer.scrollWidth - viewer.clientWidth / 2;
+        viewer.scrollTop = ratioY * viewer.scrollHeight - viewer.clientHeight / 2;
+    }
+});
 
 projectsBack.addEventListener("click", showRoot);
 showRoot();
