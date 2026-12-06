@@ -239,3 +239,10 @@ windows.forEach((win) => {
 
 /* fill the taskbar and set the icons */
 updateTaskbar();
+
+// Mobile: open every window (except the viewer) so they are stacked
+if (window.innerWidth <= 700) {
+    document.querySelectorAll(".window:not(#window-viewer)").forEach((win) => {
+        win.hidden = false;
+    });
+}

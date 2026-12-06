@@ -826,3 +826,90 @@ body {
 }
 .step-place { margin: 0; color: var(--leaf-dark); }
 .step-text  { margin: 4px 0 0; }
+
+/* Links under a journey step, one per line */
+.step-link {
+    display: block;
+    margin-top: 4px;
+    color: var(--leaf-dark);
+}
+
+/* ---------- Mobile version ---------- */
+@media (max-width: 700px) {
+
+    /* The page scrolls instead of a fixed desktop */
+    html, body { height: auto; overflow: auto; }
+    body {
+        display: flex !important;
+        flex-direction: column;
+        padding: 16px 12px 64px; /* bottom space for the taskbar */
+    }
+
+    /* Icons: small shortcuts side by side at the top */
+        /* Icons: 3 per row, same width, centered */
+        /* Icons: one single row, scrolls sideways if too long */
+        /* Icons: one after another, wrap to the next line if needed */
+    .desktop-icons {
+        position: static;
+        display: flex;
+        flex-direction: row !important;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px 12px;   /* 8px between lines, 12px between icons */
+        width: auto;
+        height: auto;
+        margin-bottom: 24px;
+        order: 0;
+    }
+    .icon {
+        position: static !important;
+        flex: 0 0 auto;   /* natural width, no stretching */
+        width: auto;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 4px;
+    }
+    .icon img {
+        width: 64px;
+        height: 64px;
+    }
+    .icon span {
+        white-space: nowrap;
+        padding: 0 4px;
+    }
+
+    /* Windows: stacked, full width, not draggable */
+    .window {
+        position: relative !important;
+        left: auto !important;
+        top: auto !important;
+        z-index: auto !important;
+        width: auto !important;
+        height: auto !important;
+        max-width: none;
+        max-height: none;
+        resize: none;
+        margin: 3px 11px 28px 3px; /* room for the pixel border and shadow */
+    }
+
+    /* Reading order on mobile */
+    #window-me       { order: 1; }
+    #window-journey  { order: 2; }
+    #window-projects { order: 3; }
+    #window-contact  { order: 4; }
+    #window-terminal { order: 5; }
+
+    /* Image viewer: full screen on top of everything */
+    #window-viewer {
+        position: fixed !important;
+        inset: 12px 12px 56px 12px;
+        z-index: 1000 !important;
+        margin: 0;
+    }
+
+    /* Not needed on a phone */
+    .taskbar-windows { visibility: hidden; }
+    .selection-box   { display: none !important; }
+}
