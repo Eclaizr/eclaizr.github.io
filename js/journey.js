@@ -1,17 +1,35 @@
 // Steps of my journey, most recent first
+// Steps of my journey, most recent first
 const journey = [
     {
         date: "2024 – now",
-        title: "Network engineering apprenticeship",
-        place: "Telecom SudParis × Orange Innovation",
-        text: "TO FILL",
-        current: true
+        title: "Apprentice Open RAN & SMO Network Engineer",
+        place: "Orange Innovation",
+        text: "I integrate RAN and core network components (srsRAN, Open5GS) on Kubernetes, extend the platform with IMS elements (Kamailio, PyHSS) for voice services, and automate deployments and tests with GitLab CI/CD.",
+        current: true,
+        links: [
+            { url: "https://www.youtube.com/watch?v=kqOzEIKYIHw", text: "Watch my video about my work at Orange (French)→" },
+            { url: "https://lnkd.in/p/ekqybUYQ", text: "Participated at a sustainability hackathon→" }
+        ]
     },
     {
-        date: "20XX – 2024",
-        title: "BUT Networks & Telecoms",
-        place: "IUT ...",
-        text: "TO FILL"
+        date: "2024 – 2027",
+        title: "Engineering degree in Networks & Computer Science",
+        place: "Télécom SudParis, IP Paris",
+        text: "Apprenticeship program, specialization in Network and Intelligent Architecture. Projects include a network diagnostic tool with SNMP/gNMI telemetry and a Django web app.",
+        current: true,
+    },
+    {
+        date: "2023 – 2024",
+        title: "Product security",
+        place: "Ineo Defense",
+        text: "I worked on software security hardening: SBOM and CVE analysis, vulnerability management with Dependency Track, and secure design practices for the development teams."
+    },
+    {
+        date: "2022 – 2024",
+        title: "DUT Networks & Telecommunications",
+        place: "Côte d'Azur University, Sophia Antipolis",
+        text: "Two-year intensive program in networks and telecoms. I earned my CCNA 1 & 2 certifications and built a frame-analysis website on a Raspberry Pi for a Thales Alenia Space project."
     }
 ];
 
@@ -39,6 +57,17 @@ journey.forEach((step) => {
     text.className = "step-text";
     text.textContent = step.text;
 
-    item.append(date, title, place, text);
+        item.append(date, title, place, text);
+
+    // Optional links (video, LinkedIn post...)
+    (step.links || []).forEach((entry) => {
+        const link = document.createElement("a");
+        link.className = "step-link";
+        link.href = entry.url;
+        link.textContent = entry.text;
+        link.target = "_blank";
+        link.rel = "noopener";
+        item.append(link);
+    });
     timeline.append(item);
 });
