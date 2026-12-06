@@ -859,7 +859,7 @@ body {
         width: auto;
         height: auto;
         margin-bottom: 24px;
-        order: 0;
+        order: -9999;
     }
     .icon {
         position: static !important;
@@ -893,13 +893,6 @@ body {
         resize: none;
         margin: 3px 11px 28px 3px; /* room for the pixel border and shadow */
     }
-
-    /* Reading order on mobile */
-    #window-me       { order: 1; }
-    #window-journey  { order: 2; }
-    #window-projects { order: 3; }
-    #window-contact  { order: 4; }
-    #window-terminal { order: 5; }
 
     /* Image viewer: full screen on top of everything */
     #window-viewer {

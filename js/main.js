@@ -23,21 +23,27 @@ let hasMoved = false;      // true if it was a drag, false if it was a click
 let ghost = null;          // transparent copy of the icon being dragged
 let topZ = 1;              // highest z-index used so far
 let cascade = 0;           // how many windows have been placed
-let activeWindow = null;   // NEW: the window in front
+let activeWindow = null;   // the window in front
+let mobileOrder = -1;       // mobile: each opened window goes below the previous ones
 
 /* =========================
    Functions
    ========================= */
 
+/* true on a small screen (same width as the CSS media query) */
+function isMobile() {
+    return window.innerWidth <= 700;
+}
+
 /* put a window above the others and mark it as active */
 function bringToFront(win) {
     topZ = topZ + 1;
     win.style.zIndex = topZ;
-    activeWindow = win;    // NEW
-    updateTaskbar();       // NEW: the active button looks pressed
+    activeWindow = win;
+    updateTaskbar();       // the active button looks pressed
 }
 
-/* NEW: hide a window but keep it in the taskbar */
+/* hide a window but keep it in the taskbar */
 function minimizeWindow(win) {
     win.hidden = true;
     win.dataset.minimized = "true";
@@ -52,7 +58,7 @@ function updateIcons() {
         if (!img.dataset.iconOpen) return;
 
         const win = document.getElementById(icon.dataset.open);
-        const isOpen = !win.hidden || win.dataset.minimized;   // NEW: minimized still counts as open
+        const isOpen = !win.hidden || win.dataset.minimized;   // minimized still counts as open
         img.src = isOpen ? img.dataset.iconOpen : img.dataset.iconClosed;
     });
 }
@@ -61,18 +67,18 @@ function updateIcons() {
 function updateTaskbar() {
     taskbarWindows.innerHTML = "";
     windows.forEach((win) => {
-        if (win.hidden && !win.dataset.minimized) return;   // NEW: closed windows are not shown
+        if (win.hidden && !win.dataset.minimized) return;   // closed windows are not shown
 
         const button = document.createElement("button");
         button.className = "task";
         button.textContent = win.querySelector("h2").textContent;
 
-        /* NEW: the active window's button looks pressed */
+        /* the active window's button looks pressed */
         if (win === activeWindow && !win.hidden) {
             button.classList.add("active");
         }
 
-        /* NEW: click = restore, bring to front, or minimize */
+        /* click = restore, bring to front, or minimize */
         button.addEventListener("click", () => {
             if (win.hidden) {
                 win.hidden = false;
@@ -103,25 +109,36 @@ function placeWindow(win) {
 function openWindow(id) {
     const win = document.getElementById(id);
     if (!win) return;
+
+    if (isMobile() && win.id !== "window-viewer") {
+        /* mobile: clicking the icon of an open window closes it */
+        if (!win.hidden) {
+            win.querySelector(".close-button").click();
+            return;
+        }
+        /* mobile: put the window after the ones already open */
+        win.style.order = mobileOrder--;
+    }
+
     if (!win.dataset.placed) placeWindow(win);
     win.hidden = false;
-    delete win.dataset.minimized;   // NEW
+    delete win.dataset.minimized;
     bringToFront(win);
 }
-
-/* snap a position to the nearest grid cell */
+    /* snap a position to the nearest grid cell */
 function snap(value, size) {
     return GRID_MARGIN + Math.round((value - GRID_MARGIN) / size) * size;
 }
 
 /* start dragging any element (window or icon) */
 function startDrag(element, event) {
+    hasMoved = false;
+    if (isMobile()) return;   // no dragging on a phone
     dragged = element;
     offsetX = event.clientX - element.offsetLeft;
     offsetY = event.clientY - element.offsetTop;
     startX = event.clientX;
     startY = event.clientY;
-    hasMoved = false;
 }
 
 /* =========================
@@ -134,7 +151,7 @@ windows.forEach((win) => {
     /* close the window (it leaves the taskbar) */
     closeButton.addEventListener("click", () => {
         win.hidden = true;
-        delete win.dataset.minimized;   // NEW
+        delete win.dataset.minimized;
         if (activeWindow === win) activeWindow = null;
         updateTaskbar();
     });
@@ -239,10 +256,3 @@ windows.forEach((win) => {
 
 /* fill the taskbar and set the icons */
 updateTaskbar();
-
-// Mobile: open every window (except the viewer) so they are stacked
-if (window.innerWidth <= 700) {
-    document.querySelectorAll(".window:not(#window-viewer)").forEach((win) => {
-        win.hidden = false;
-    });
-}
