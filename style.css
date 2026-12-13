@@ -284,6 +284,7 @@ body {
   font-family: inherit;
   font-size: 12px !important;
   cursor: pointer;
+  color: var(--ink);
 }
 
 .task:active {
@@ -391,6 +392,7 @@ body {
   border: 2px solid var(--ink);
   font-family: inherit;
   cursor: pointer;
+  color: var(--ink);
 }
 
 .back-button:disabled {
@@ -458,6 +460,7 @@ body {
   padding: 6px;
   font-family: inherit;
   cursor: pointer;
+  color: var(--ink)
 }
 
 .file:hover {
