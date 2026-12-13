@@ -2,7 +2,7 @@
    Color palette
    ========================= */
 :root {
-    color-scheme: only light;
+  color-scheme: light dark;
   --wall: #f2d2b6;   /* page background */
   --paper: #fff7ec;  /* window and label background */
   --ink: #4b3327;    /* text, borders and shadows */
@@ -836,6 +836,19 @@ body {
 }
 
 /* ---------- Mobile version ---------- */
+
+/* ---------- "Dark theme" ----------
+   Same colors as the light theme: it only stops browsers
+   (like Samsung Internet) from forcing their own dark mode */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --wall: #f2d2b6;
+        --paper: #fff7ec;
+        --ink: #4b3327;
+    }
+    html { scrollbar-color: var(--leaf) var(--wall); }
+}
+
 @media (max-width: 700px) {
 
     /* The page scrolls instead of a fixed desktop */
