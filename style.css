@@ -2,6 +2,7 @@
    Color palette
    ========================= */
 :root {
+    color-scheme: only light;
   --wall: #f2d2b6;   /* page background */
   --paper: #fff7ec;  /* window and label background */
   --ink: #4b3327;    /* text, borders and shadows */
