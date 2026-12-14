@@ -166,9 +166,16 @@
             <h2>journey.log</h2>
             <button class="close-button">x</button>
         </div>
-        <div class="content">
+                <div class="content">
+            <!-- tabs: show work or education -->
+            <div class="journey-tabs">
+                <button class="journey-tab active" data-tab="timeline-work">work</button>
+                <button class="journey-tab" data-tab="timeline-education">education</button>
+            </div>
+
             <!-- steps are added by js/journey.js -->
-            <ol class="timeline" id="timeline"></ol>
+            <ol class="timeline" id="timeline-work"></ol>
+            <ol class="timeline" id="timeline-education" hidden></ol>
         </div>
     </section>
 
